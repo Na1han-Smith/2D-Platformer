@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    SpriteRenderer spriteAnimation;
     public float playerSpeed;
+    public float jumpForce;
     public Rigidbody2D rb;
     public Animator anim;
     private float direction;
-    private float jumping;
+    private float thrust;
 
     // Start is called before the first frame update
     void Start()
@@ -18,20 +20,24 @@ public class Player : MonoBehaviour
     void Update()
     {
         direction = Input.GetAxis("Horizontal");
-        jumping = Input.GetAxis("Jump");
+        thrust = Input.GetAxis("Jump");
     }
 
     // FixedUpdate is called at a constant 50FPS to match the physics engine
     private void FixedUpdate()
     {
+        spriteAnimation = GetComponent<SpriteRenderer>();
+
         anim.SetBool("isJumping", false);
         anim.SetBool("isRunning", false);
+        spriteAnimation.flipX = false;
+
         // If player moving right = 1
         if (direction > 0)
         {
             // If true, add the direction value to the player's current position value
             // We only add the direction value to the x component of our Vector3
-            rb.velocity = new Vector2(direction * playerSpeed, 0);
+            rb.velocity = new Vector2(direction * playerSpeed, rb.velocity.y);
             // Change to running state
             anim.SetBool("isRunning", true);
         }
@@ -40,12 +46,13 @@ public class Player : MonoBehaviour
         {
             // If true, add the direction value to the player's current position value
             // We only add the direction value to the x component of our Vector3
-            rb.velocity = new Vector2(direction * playerSpeed, 0);
+            rb.velocity = new Vector2(direction * playerSpeed, rb.velocity.y);
             // Change to running state
             anim.SetBool("isRunning", true);
+            spriteAnimation.flipX = true;
         }
         // If jump is 1, player is jumping
-        if (jumping > 0)
+        if (thrust > 0)
         {
             jump();
         }
@@ -56,7 +63,11 @@ public class Player : MonoBehaviour
             // Change to jumping state
             anim.SetBool("isJumping", true);
             // Add force to player
-            rb.AddForce(transform.up, ForceMode2D.Impulse);
+            rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
+            // Cast an invisible ray from the center of the Player object
+            RaycastHit2D ray = Physics2D.Raycast(this.transform.position, Vector2.down, Mathf.Infinity, LayerMask.GetMask("Platforms"));
+            Debug.Log(ray.distance);
+      
         }
     }
 }
