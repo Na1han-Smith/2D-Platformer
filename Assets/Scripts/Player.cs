@@ -60,13 +60,16 @@ public class Player : MonoBehaviour
     // Handles animation for jumping and player movement
     void jump()
         {
-            // Change to jumping state
-            anim.SetBool("isJumping", true);
-            // Add force to player
-            rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
             // Cast an invisible ray from the center of the Player object
             RaycastHit2D ray = Physics2D.Raycast(this.transform.position, Vector2.down, Mathf.Infinity, LayerMask.GetMask("Platforms"));
             Debug.Log(ray.distance);
+            if (ray.distance < 1.22 & ray.distance > 0)
+            { 
+                // Change to jumping state
+                anim.SetBool("isJumping", true);
+                // Add force to player
+                rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
+            }
       
         }
     }
