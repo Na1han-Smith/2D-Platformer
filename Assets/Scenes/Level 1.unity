@@ -248,10 +248,9 @@ GameObject:
   - component: {fileID: 68655839}
   - component: {fileID: 68655838}
   - component: {fileID: 68655837}
-  - component: {fileID: 68655836}
   m_Layer: 0
   m_Name: Money_0 (1)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -270,18 +269,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &68655836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 68655834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &68655837
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -537,10 +524,9 @@ GameObject:
   - component: {fileID: 297732137}
   - component: {fileID: 297732136}
   - component: {fileID: 297732135}
-  - component: {fileID: 297732134}
   m_Layer: 0
   m_Name: Money_0 (4)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -559,18 +545,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &297732134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297732132}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &297732135
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -781,10 +755,9 @@ GameObject:
   - component: {fileID: 319949544}
   - component: {fileID: 319949543}
   - component: {fileID: 319949542}
-  - component: {fileID: 319949541}
   m_Layer: 0
   m_Name: Money_0
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -803,18 +776,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &319949541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 319949539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &319949542
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -923,10 +884,9 @@ GameObject:
   - component: {fileID: 379697507}
   - component: {fileID: 379697506}
   - component: {fileID: 379697505}
-  - component: {fileID: 379697504}
   m_Layer: 0
   m_Name: Money_0 (1)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -945,18 +905,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &379697504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379697502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &379697505
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1068,6 +1016,7 @@ GameObject:
   - component: {fileID: 401115080}
   - component: {fileID: 401115079}
   - component: {fileID: 401115081}
+  - component: {fileID: 401115082}
   m_Layer: 8
   m_Name: Platforms
   m_TagString: Untagged
@@ -3062,7 +3011,7 @@ CompositeCollider2D:
   m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   m_GeometryType: 0
@@ -3331,6 +3280,25 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!251 &401115082
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401115074}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 0
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &514062361
 GameObject:
   m_ObjectHideFlags: 0
@@ -3519,10 +3487,9 @@ GameObject:
   - component: {fileID: 892744503}
   - component: {fileID: 892744502}
   - component: {fileID: 892744501}
-  - component: {fileID: 892744500}
   m_Layer: 0
   m_Name: Money_0 (2)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3541,18 +3508,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &892744500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892744498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &892744501
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3661,10 +3616,9 @@ GameObject:
   - component: {fileID: 1248142656}
   - component: {fileID: 1248142655}
   - component: {fileID: 1248142654}
-  - component: {fileID: 1248142653}
   m_Layer: 0
   m_Name: Money_0 (2)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3683,18 +3637,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1248142653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248142651}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &1248142654
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3925,10 +3867,9 @@ GameObject:
   - component: {fileID: 1396405956}
   - component: {fileID: 1396405955}
   - component: {fileID: 1396405954}
-  - component: {fileID: 1396405953}
   m_Layer: 0
   m_Name: Money_0
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3947,18 +3888,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1396405953
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1396405951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &1396405954
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4067,10 +3996,9 @@ GameObject:
   - component: {fileID: 1652744678}
   - component: {fileID: 1652744677}
   - component: {fileID: 1652744676}
-  - component: {fileID: 1652744675}
   m_Layer: 0
   m_Name: Money_0
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4089,18 +4017,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1652744675
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1652744673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &1652744676
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4209,10 +4125,9 @@ GameObject:
   - component: {fileID: 1782082277}
   - component: {fileID: 1782082276}
   - component: {fileID: 1782082275}
-  - component: {fileID: 1782082274}
   m_Layer: 0
   m_Name: Money_0 (3)
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4231,18 +4146,6 @@ Transform:
   m_Father: {fileID: 283773712}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1782082274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1782082272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &1782082275
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4351,10 +4254,9 @@ GameObject:
   - component: {fileID: 1886854644}
   - component: {fileID: 1886854643}
   - component: {fileID: 1886854645}
-  - component: {fileID: 1886854646}
   m_Layer: 0
   m_Name: Money_0
-  m_TagString: Untagged
+  m_TagString: Money
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4469,18 +4371,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.24, y: 0.24}
   m_EdgeRadius: 0
---- !u!114 &1886854646
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1886854641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02baaf5dd49be0e4498edf459e969b97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2001878299
 GameObject:
   m_ObjectHideFlags: 0
@@ -4629,6 +4519,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3670280816150716942, guid: 8f12eb4a7c5e23144911b59729284323, type: 3}
       propertyPath: m_Name
+      value: Money
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670280816150716942, guid: 8f12eb4a7c5e23144911b59729284323, type: 3}
+      propertyPath: m_TagString
       value: Money
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     public Animator anim;
     private float direction;
     private float thrust;
+    private float moneyCollected;
 
     // Start is called before the first frame update
     void Start()
@@ -70,7 +71,15 @@ public class Player : MonoBehaviour
                 // Add force to player
                 rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
             }
-      
+        }
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Money")
+        {
+            moneyCollected += 1;
+            Destroy(collision.gameObject);
+            Debug.Log("Money Collected: " + moneyCollected);
         }
     }
 }
