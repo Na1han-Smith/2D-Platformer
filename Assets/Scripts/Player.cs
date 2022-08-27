@@ -1,4 +1,6 @@
 using UnityEngine;
+using TMPro;
+using System.Collections.Generic;
 
 public class Player : MonoBehaviour
 {
@@ -9,12 +11,16 @@ public class Player : MonoBehaviour
     public Animator anim;
     private float direction;
     private float thrust;
-    private float moneyCollected;
+    private int moneyCollected = 0;
+    public TextMeshProUGUI moneyTextUI;
+    public List<GameObject> Health = new List<GameObject>();
+    public GameObject GameoverPanel;
 
     // Start is called before the first frame update
     void Start()
     {
-
+        GameoverPanel.gameObject.SetActive(false);
+        moneyTextUI.text = "0";
     }
 
     // Update is called once per frame
@@ -58,14 +64,13 @@ public class Player : MonoBehaviour
             jump();
         }
 
-    // Handles animation for jumping and player movement
-    void jump()
+        // Handles animation for jumping and player movement
+        void jump()
         {
             // Cast an invisible ray from the center of the Player object
             RaycastHit2D ray = Physics2D.Raycast(this.transform.position, Vector2.down, Mathf.Infinity, LayerMask.GetMask("Platforms"));
-            Debug.Log(ray.distance);
             if (ray.distance < 1.22 & ray.distance > 0)
-            { 
+            {
                 // Change to jumping state
                 anim.SetBool("isJumping", true);
                 // Add force to player
@@ -79,7 +84,21 @@ public class Player : MonoBehaviour
         {
             moneyCollected += 1;
             Destroy(collision.gameObject);
-            Debug.Log("Money Collected: " + moneyCollected);
+            moneyTextUI.text = moneyCollected.ToString();
+        }
+        if (collision.gameObject.tag == "EndOfTheWorld")
+        {
+            if (Health.Count > 0)
+            {
+                Destroy(Health[Health.Count - 1]);
+                Health.RemoveAt(Health.Count - 1);
+
+            }
+            if (Health.Count == 0)
+            {
+                Debug.Log("GameOver");
+                GameoverPanel.gameObject.SetActive(true);
+            }
         }
     }
 }
