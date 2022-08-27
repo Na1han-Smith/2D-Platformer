@@ -1,6 +1,4 @@
 using UnityEngine;
-using TMPro;
-using System.Collections.Generic;
 
 public class Player : MonoBehaviour
 {
@@ -11,14 +9,12 @@ public class Player : MonoBehaviour
     public Animator anim;
     private float direction;
     private float thrust;
-    private int moneyCollected = 0;
-    public TextMeshProUGUI moneyTextUI;
-    public List<GameObject> Health = new List<GameObject>();
+    private float moneyCollected;
 
     // Start is called before the first frame update
     void Start()
     {
-        moneyTextUI.text = "0";
+
     }
 
     // Update is called once per frame
@@ -83,8 +79,7 @@ public class Player : MonoBehaviour
         {
             moneyCollected += 1;
             Destroy(collision.gameObject);
-            moneyTextUI.text = moneyCollected.ToString();
+            Debug.Log("Money Collected: " + moneyCollected);
         }
-        if (collision.gameObject.tag == "EndOfTheWorld");
     }
 }
