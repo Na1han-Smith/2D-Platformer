@@ -1,0 +1,130 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AI : MonoBehaviour
+{
+    public Rigidbody2D rb;
+    public float speed;
+    public Animator anim;
+    private RaycastHit2D ray;
+    public Vector3 groundCheckOffset;
+    Transform transform;
+
+    private enum AIState
+    {
+        Idle,
+        PatrolRight,
+        PatrolLeft
+    }
+
+
+    void Start()
+    {
+        isCurrentStateDone = true;  // no state is running
+    }
+
+    void Update()
+    {
+        
+    }
+
+    // FixedUpdate is called at a constant 50FPS to match the physics engine
+    private void FixedUpdate()
+    {
+        if (isCurrentStateDone)
+        {
+            // 0= Idle, 1= PatrolRight, 2= PatrolLeft
+            currentState = (AIState)Random.Range(0, 3);
+            Debug.Log(currentState);
+            StartCoroutine(ExecuteState());
+        }
+    }
+
+    private AIState currentState;
+    private bool isCurrentStateDone;
+
+    IEnumerator ExecuteState()
+    {
+        switch (currentState)
+        {
+            case AIState.Idle:
+                StartCoroutine(Idle());
+                break;
+
+            case AIState.PatrolRight:
+                StartCoroutine(PatrolRight());
+                break;
+
+            case AIState.PatrolLeft:
+                StartCoroutine(PatrolLeft());
+                break;
+        }
+        yield return null;
+    }
+
+    IEnumerator Idle()
+    {
+        isCurrentStateDone = false;  // state is now running
+        anim.SetBool("isRunning", false);
+        rb.velocity = Vector2.zero;
+        yield return new WaitForSeconds(3);  // idle for 3 seconds
+        isCurrentStateDone = true;
+    }
+
+    IEnumerator PatrolRight()
+    {
+        isCurrentStateDone = false;  // state is now running
+        float patrolDuration = 0;
+        anim.SetBool("isRunning", true);
+        while (patrolDuration <= 3)  // run for 3 seconds
+        {
+            rb.velocity = new Vector2(speed, rb.velocity.y);
+            patrolDuration += Time.deltaTime;
+            ray = Physics2D.Raycast(this.transform.position + groundCheckOffset, Vector2.down, 3f, LayerMask.GetMask("Platforms"));
+            Debug.DrawRay(this.transform.position + groundCheckOffset, Vector2.down, Color.red);
+         
+            try
+            {
+                if (ray.collider.name != "Platforms") { }
+            }
+            catch (System.NullReferenceException e)
+            {
+                if (e != null)
+                {
+                    break;
+                }
+            }
+            yield return null;
+        }
+        isCurrentStateDone = true;  // state has finished
+    }
+
+    IEnumerator PatrolLeft()
+    {
+        isCurrentStateDone = false;  // state is now running
+        float patrolDuration = 0;
+        anim.SetBool("isRunning", true);
+        while (patrolDuration <= 3)  // run for 3 seconds
+        {
+            rb.velocity = new Vector2(-1 * speed, rb.velocity.y);
+            patrolDuration += Time.deltaTime;
+            ray = Physics2D.Raycast(this.transform.position - groundCheckOffset, Vector2.down, 3f, LayerMask.GetMask("Platforms"));
+            Debug.DrawRay(this.transform.position - groundCheckOffset, Vector2.down, Color.red);
+
+            try
+            {
+                if (ray.collider.name != "Platforms") { }
+            }
+            catch (System.NullReferenceException e)
+            {
+                if (e != null)
+                {
+                    break;
+                }
+            }
+            yield return null;
+        }
+        isCurrentStateDone = true;  // state has finished
+    }
+}
