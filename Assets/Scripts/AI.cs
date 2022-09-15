@@ -9,7 +9,9 @@ public class AI : MonoBehaviour
     public Animator anim;
     private RaycastHit2D ray;
     public Vector3 groundCheckOffset;
-    Transform transform;
+    private int animationDuration;
+    SpriteRenderer spriteAnimation;
+
 
     private enum AIState
     {
@@ -32,6 +34,7 @@ public class AI : MonoBehaviour
     // FixedUpdate is called at a constant 50FPS to match the physics engine
     private void FixedUpdate()
     {
+        spriteAnimation = GetComponent<SpriteRenderer>();
         if (isCurrentStateDone)
         {
             // 0= Idle, 1= PatrolRight, 2= PatrolLeft
@@ -68,7 +71,8 @@ public class AI : MonoBehaviour
         isCurrentStateDone = false;  // state is now running
         anim.SetBool("isRunning", false);
         rb.velocity = Vector2.zero;
-        yield return new WaitForSeconds(3);  // idle for 3 seconds
+        animationDuration = Random.Range(1, 5);
+        yield return new WaitForSeconds(animationDuration);  // idle for 3 seconds
         isCurrentStateDone = true;
     }
 
@@ -77,7 +81,9 @@ public class AI : MonoBehaviour
         isCurrentStateDone = false;  // state is now running
         float patrolDuration = 0;
         anim.SetBool("isRunning", true);
-        while (patrolDuration <= 3)  // run for 3 seconds
+        spriteAnimation.flipX = false;
+        animationDuration = Random.Range(1, 5);
+        while (patrolDuration <= animationDuration)  // run for 3 seconds
         {
             rb.velocity = new Vector2(speed, rb.velocity.y);
             patrolDuration += Time.deltaTime;
@@ -105,7 +111,9 @@ public class AI : MonoBehaviour
         isCurrentStateDone = false;  // state is now running
         float patrolDuration = 0;
         anim.SetBool("isRunning", true);
-        while (patrolDuration <= 3)  // run for 3 seconds
+        spriteAnimation.flipX = true;
+        animationDuration = Random.Range(1, 5);
+        while (patrolDuration <= animationDuration)  // run for 3 seconds
         {
             rb.velocity = new Vector2(-1 * speed, rb.velocity.y);
             patrolDuration += Time.deltaTime;

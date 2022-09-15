@@ -86,7 +86,7 @@ public class Player : MonoBehaviour
             Destroy(collision.gameObject);
             moneyTextUI.text = moneyCollected.ToString();
         }
-        if (collision.gameObject.tag == "EndOfTheWorld")
+        if (collision.gameObject.tag == "EndOfTheWorld" || collision.gameObject.tag == "AI")
         {
             if (Health.Count > 0)
             {
