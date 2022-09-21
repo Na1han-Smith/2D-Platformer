@@ -15,6 +15,10 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI moneyTextUI;
     public List<GameObject> Health = new List<GameObject>();
     public GameObject GameoverPanel;
+    public AudioSource audioSourceSFX;
+    public AudioClip hurtSFX;
+    public AudioClip activateSFX;
+
 
     // Start is called before the first frame update
     void Start()
@@ -92,13 +96,20 @@ public class Player : MonoBehaviour
             {
                 Destroy(Health[Health.Count - 1]);
                 Health.RemoveAt(Health.Count - 1);
-
+                audioSourceSFX.clip = hurtSFX;
+                audioSourceSFX.Play();
             }
             if (Health.Count == 0)
             {
                 Debug.Log("GameOver");
                 GameoverPanel.gameObject.SetActive(true);
             }
+        }
+        if (collision.gameObject.tag == "SpeedBoost")
+        {
+            Debug.Log("speed boost active");
+            audioSourceSFX.clip = activateSFX;
+            audioSourceSFX.Play();
         }
     }
 }

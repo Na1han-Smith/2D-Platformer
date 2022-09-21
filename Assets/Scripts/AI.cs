@@ -39,7 +39,7 @@ public class AI : MonoBehaviour
         {
             // 0= Idle, 1= PatrolRight, 2= PatrolLeft
             currentState = (AIState)Random.Range(0, 3);
-            Debug.Log(currentState);
+            // Debug.Log(currentState);
             StartCoroutine(ExecuteState());
         }
     }
