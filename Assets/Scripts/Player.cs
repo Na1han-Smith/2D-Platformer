@@ -15,15 +15,19 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI moneyTextUI;
     public List<GameObject> Health = new List<GameObject>();
     public GameObject GameoverPanel;
+    public GameObject BoostPanel;
     public AudioSource audioSourceSFX;
     public AudioClip hurtSFX;
     public AudioClip activateSFX;
+    private int speedBoost;
+    private float boostCounter = 0;
 
 
     // Start is called before the first frame update
     void Start()
     {
         GameoverPanel.gameObject.SetActive(false);
+        BoostPanel.gameObject.SetActive(false);
         moneyTextUI.text = "0";
     }
 
@@ -107,9 +111,26 @@ public class Player : MonoBehaviour
         }
         if (collision.gameObject.tag == "SpeedBoost")
         {
-            Debug.Log("speed boost active");
-            audioSourceSFX.clip = activateSFX;
-            audioSourceSFX.Play();
+            float boostCounter = 0;
+            speedBoost = Random.Range(3, 6);
+            //StartCoroutine(boost());
+            boost();
         }
+    }
+    //IEnumerator boost()
+    void boost()
+    {
+        Debug.Log("speed boost active");
+        audioSourceSFX.clip = activateSFX;
+        audioSourceSFX.Play();
+        BoostPanel.gameObject.SetActive(true);
+        while (boostCounter <= speedBoost)
+        {
+            playerSpeed += 2;
+            boostCounter += 1;
+            //yield return null;
+        }
+        playerSpeed -= 2;
+        BoostPanel.gameObject.SetActive(false);
     }
 }
