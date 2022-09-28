@@ -10,13 +10,14 @@ public class SoundManager : MonoBehaviour
     public AudioClip runSFX;
     public void PlayJumpSFX()
     {
-        audioSourceSFX.clip = jumpSFX;
-        audioSourceSFX.Play();
+        // audioSourceSFX.clip = jumpSFX;
+        audioSourceSFX.PlayOneShot(jumpSFX);
+        
     }
 
     public void PlayRunSFX()
     {
-        audioSourceSFX.clip = runSFX;
-        audioSourceSFX.Play();
+        // audioSourceSFX.clip = runSFX;
+        audioSourceSFX.PlayOneShot(runSFX);
     }
 }

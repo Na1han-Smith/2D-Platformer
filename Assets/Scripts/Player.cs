@@ -1,6 +1,8 @@
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
+using System.Collections;
+using UnityEngine.Experimental.Rendering.Universal;
 
 public class Player : MonoBehaviour
 {
@@ -20,8 +22,7 @@ public class Player : MonoBehaviour
     public AudioClip hurtSFX;
     public AudioClip activateSFX;
     private int speedBoost;
-    private float boostCounter = 0;
-
+    public AudioClip jumpSFX;
 
     // Start is called before the first frame update
     void Start()
@@ -83,6 +84,7 @@ public class Player : MonoBehaviour
                 anim.SetBool("isJumping", true);
                 // Add force to player
                 rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
+                audioSourceSFX.PlayOneShot(jumpSFX);
             }
         }
     }
@@ -111,26 +113,25 @@ public class Player : MonoBehaviour
         }
         if (collision.gameObject.tag == "SpeedBoost")
         {
-            float boostCounter = 0;
             speedBoost = Random.Range(3, 6);
-            //StartCoroutine(boost());
-            boost();
+            StartCoroutine(boost());
         }
     }
-    //IEnumerator boost()
-    void boost()
+    IEnumerator boost()
     {
         Debug.Log("speed boost active");
         audioSourceSFX.clip = activateSFX;
         audioSourceSFX.Play();
         BoostPanel.gameObject.SetActive(true);
+        float boostCounter = 0;
         while (boostCounter <= speedBoost)
         {
-            playerSpeed += 2;
-            boostCounter += 1;
-            //yield return null;
+            playerSpeed = 9;
+            boostCounter += Time.deltaTime;
+            yield return null;
         }
-        playerSpeed -= 2;
+        playerSpeed = 5;
         BoostPanel.gameObject.SetActive(false);
+        Debug.Log("speed boost depleted");
     }
 }
