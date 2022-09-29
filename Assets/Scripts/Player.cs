@@ -102,8 +102,7 @@ public class Player : MonoBehaviour
             {
                 Destroy(Health[Health.Count - 1]);
                 Health.RemoveAt(Health.Count - 1);
-                audioSourceSFX.clip = hurtSFX;
-                audioSourceSFX.Play();
+                Audio.Instace.Jump();
             }
             if (Health.Count == 0)
             {
