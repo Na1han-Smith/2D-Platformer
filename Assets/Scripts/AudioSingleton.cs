@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Audio : MonoBehaviour
+public class AudioSingleton : MonoBehaviour
 {
     public AudioSource audioSourceSFX;
     public AudioClip jumpSFX;
@@ -10,9 +10,10 @@ public class Audio : MonoBehaviour
     public AudioClip hurtSFX;
     public AudioClip activateSFX;
 
-    private static Audio _instance = null;
+    private static AudioSingleton _instance = null;
 
-    private void Awake() {
+    private void Awake() 
+    {
         if (_instance != null && _instance != this)
         {
             Destroy(this);
@@ -23,7 +24,7 @@ public class Audio : MonoBehaviour
             DontDestroyOnLoad(_instance);
         }
     }
-    public static Audio Instance
+    public static AudioSingleton Instance
     {
         get { return _instance; }
     }

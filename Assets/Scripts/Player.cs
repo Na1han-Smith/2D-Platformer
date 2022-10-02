@@ -18,11 +18,7 @@ public class Player : MonoBehaviour
     public List<GameObject> Health = new List<GameObject>();
     public GameObject GameoverPanel;
     public GameObject BoostPanel;
-    public AudioSource audioSourceSFX;
-    public AudioClip hurtSFX;
-    public AudioClip activateSFX;
     private int speedBoost;
-    public AudioClip jumpSFX;
 
     // Start is called before the first frame update
     void Start()
@@ -84,7 +80,7 @@ public class Player : MonoBehaviour
                 anim.SetBool("isJumping", true);
                 // Add force to player
                 rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
-                audioSourceSFX.PlayOneShot(jumpSFX);
+                AudioSingleton.Instace.Jump();
             }
         }
     }
@@ -102,7 +98,7 @@ public class Player : MonoBehaviour
             {
                 Destroy(Health[Health.Count - 1]);
                 Health.RemoveAt(Health.Count - 1);
-                Audio.Instace.Jump();
+                AudioSingleton.Instace.Hurt();
             }
             if (Health.Count == 0)
             {
@@ -119,8 +115,7 @@ public class Player : MonoBehaviour
     IEnumerator boost()
     {
         Debug.Log("speed boost active");
-        audioSourceSFX.clip = activateSFX;
-        audioSourceSFX.Play();
+        AudioSingleton.Instace.Activate();
         BoostPanel.gameObject.SetActive(true);
         float boostCounter = 0;
         while (boostCounter <= speedBoost)
