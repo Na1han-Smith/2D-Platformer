@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering.Universal;
 
 public class AI : MonoBehaviour
 {
@@ -8,9 +9,12 @@ public class AI : MonoBehaviour
     public float speed;
     public Animator anim;
     private RaycastHit2D ray;
+    private RaycastHit2D rayLight;
     public Vector3 groundCheckOffset;
     private int animationDuration;
     SpriteRenderer spriteAnimation;
+    public GameObject player;
+    public Light2D lightSource;
 
 
     private enum AIState
@@ -42,6 +46,8 @@ public class AI : MonoBehaviour
             // Debug.Log(currentState);
             StartCoroutine(ExecuteState());
         }
+        rayLight = Physics2D.Raycast(this.transform.position, Vector2.left, 3f, LayerMask.GetMask("Player"));
+        Debug.Log(rayLight.distance);
     }
 
     private AIState currentState;

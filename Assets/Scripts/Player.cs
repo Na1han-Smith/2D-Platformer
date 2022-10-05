@@ -52,6 +52,7 @@ public class Player : MonoBehaviour
             rb.velocity = new Vector2(direction * playerSpeed, rb.velocity.y);
             // Change to running state
             anim.SetBool("isRunning", true);
+            AudioSingleton.Instance.Run();
         }
         // If player moving left = -1
         if (direction < 0)
@@ -62,6 +63,7 @@ public class Player : MonoBehaviour
             // Change to running state
             anim.SetBool("isRunning", true);
             spriteAnimation.flipX = true;
+            AudioSingleton.Instance.Run();
         }
         // If jump is 1, player is jumping
         if (thrust > 0)
@@ -80,7 +82,7 @@ public class Player : MonoBehaviour
                 anim.SetBool("isJumping", true);
                 // Add force to player
                 rb.AddForce(new Vector2(0, thrust * jumpForce), ForceMode2D.Impulse);
-                AudioSingleton.Instace.Jump();
+                AudioSingleton.Instance.Jump();
             }
         }
     }
@@ -98,7 +100,7 @@ public class Player : MonoBehaviour
             {
                 Destroy(Health[Health.Count - 1]);
                 Health.RemoveAt(Health.Count - 1);
-                AudioSingleton.Instace.Hurt();
+                AudioSingleton.Instance.Hurt();
             }
             if (Health.Count == 0)
             {
@@ -115,7 +117,7 @@ public class Player : MonoBehaviour
     IEnumerator boost()
     {
         Debug.Log("speed boost active");
-        AudioSingleton.Instace.Activate();
+        AudioSingleton.Instance.Activate();
         BoostPanel.gameObject.SetActive(true);
         float boostCounter = 0;
         while (boostCounter <= speedBoost)

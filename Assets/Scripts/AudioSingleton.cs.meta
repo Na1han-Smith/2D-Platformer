@@ -3,7 +3,12 @@ guid: 279fd2a7d12b65544a3bef8451b70722
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - audioSourceSFX: {instanceID: 0}
+  - jumpSFX: {fileID: 8300000, guid: 9a5403672dadd8742b7fbd56050db202, type: 3}
+  - runSFX: {fileID: 8300000, guid: bed7ebfa69db3064f9531666adff83b8, type: 3}
+  - hurtSFX: {fileID: 8300000, guid: 4261b9ea6d7ef994eaf83da2ca7b8e1f, type: 3}
+  - activateSFX: {fileID: 8300000, guid: 73241f3247e7ca643bbf1d508e83bbb4, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
