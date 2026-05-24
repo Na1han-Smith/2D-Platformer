@@ -1,6 +1,7 @@
 # 2D Platformer Game
 
 A simple 2D platformer game built in **Unity** using **C#**.
+![alt text](image.png)
 
 ## About the Game
 
